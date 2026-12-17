@@ -13,6 +13,14 @@ Design and bootstrap phase. All capabilities are planned; no implementation, pro
 - contribution and security policies
 - issue templates
 
+## Security and correctness requirements
+
+Use least-privilege CI permissions, pinned third-party actions, protected secrets and explicit evidence requirements. Never execute untrusted PR code with privileged tokens.
+
+## Qualification criteria
+
+Lint workflows and templates; test permission boundaries before reuse. Record exact revisions, commands and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Validate workflow and template syntax.
@@ -36,4 +44,4 @@ Local-first, explicit permissions, bounded resources, reproducible evidence and 
 
 ## Contributing
 
-Use focused pull requests, document limitations and distinguish executed tests from planned work. Licensing will be established separately.
+Use focused pull requests, document limitations and distinguish executed tests from planned work. Licensing remains pending; public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
