@@ -12,10 +12,11 @@ family — `attoc`, `atto-index.rs`, `atto-profiler.rs`, `atto-debugger.rs` and
 debugging and coverage services. Those tools remain owned upstream; Atto Studio
 consumes their interfaces rather than duplicating them.
 
-> **Status:** bootstrap scaffolds; no releases yet. Most repositories currently
-> contain documentation and, where noted, an initial hardened scaffold with tests.
-> Nothing here is production-ready, and no compatibility or support guarantee is
-> implied. See each repository's README for its own verified status.
+> **Status:** bootstrap scaffolds; no releases yet. Each repository currently
+> contains a documentation spec and an initial hardened scaffold with local tests
+> where applicable. Nothing here is production-ready, and no compatibility or
+> support guarantee is implied. See each repository's README for its own verified
+> status and explicit non-claims.
 
 ## Repositories
 

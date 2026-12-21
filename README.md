@@ -24,6 +24,19 @@ Limitations / not implemented:
 - Third-party linting of the Python script is not configured; it was only executed locally.
 - Licensing is pending; there is intentionally no `LICENSE` file.
 
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Implementation revision: `152ae8e61c052f42064aa98fc0e66b4d902afecf` (this README status update is the following documentation-only commit)
+
+| Check | Outcome |
+| --- | --- |
+| Governance validator: `python3 scripts/validate_governance.py` | VERIFIED (PASS: checked 96 governance assertions across 13 files) |
+| GitHub Actions workflows on remote runners (governance CI and reusable Rust CI) | NOT_EXECUTED (no remote run observed at verification time) |
+| Reusable Rust CI on Linux and Windows runners | NOT_EXECUTED (not run) |
+| Release artifact publication | NOT_EXECUTED (no release exists) |
+
 ## Scope
 
 - Organization profile
