@@ -4,7 +4,7 @@ Organization governance for [Atto Studio](https://github.com/atto-studio), a nat
 
 ## Status
 
-> Status: initial hardened scaffold. The org profile, security, contribution and code-of-conduct policies, issue forms, pull-request template, Dependabot config, reusable Rust CI workflow and a dependency-free structural validator are implemented. `python3 scripts/validate_governance.py` passes locally (96 assertions). Nothing has been executed on GitHub Actions yet, and no release is published.
+> Status: initial hardened scaffold. The org profile, security, contribution and code-of-conduct policies, issue forms, pull-request template, Dependabot config, reusable Rust CI workflow and a dependency-free structural validator are implemented. `python3 scripts/validate_governance.py` passes locally (96 assertions). Governance CI passes on GitHub Actions, and no release is published.
 
 Implemented and tested locally:
 
@@ -19,7 +19,7 @@ Implemented and tested locally:
 
 Limitations / not implemented:
 
-- No workflow has run on GitHub-hosted runners; YAML is checked structurally, not with a full YAML parser (PyYAML is not a dependency).
+- Governance CI has run successfully on `ubuntu-latest`; the reusable Rust CI workflow has not been invoked. YAML is checked structurally, not with a full YAML parser (PyYAML is not a dependency).
 - The repository is not protected by org rulesets or branch protection from this repo alone.
 - Third-party linting of the Python script is not configured; it was only executed locally.
 - Licensing is pending; there is intentionally no `LICENSE` file.
@@ -33,8 +33,9 @@ Limitations / not implemented:
 | Check | Outcome |
 | --- | --- |
 | Governance validator: `python3 scripts/validate_governance.py` | VERIFIED (PASS: checked 96 governance assertions across 13 files) |
-| GitHub Actions workflows on remote runners (governance CI and reusable Rust CI) | NOT_EXECUTED (no remote run observed at verification time) |
-| Reusable Rust CI on Linux and Windows runners | NOT_EXECUTED (not run) |
+| Governance CI on `ubuntu-latest` | VERIFIED (run 50699852825 passed for revision `b52a07a238ee82a14886473af43340f080c16df0`) |
+| Reusable Rust CI on Linux | NOT_EXECUTED (not invoked by a caller repository) |
+| Reusable Rust CI on Windows | NOT_EXECUTED (not invoked) |
 | Release artifact publication | NOT_EXECUTED (no release exists) |
 
 ## Scope
@@ -83,7 +84,9 @@ python3 scripts/validate_governance.py
 
 It exits non-zero and prints each failing assertion if a required file is missing, a workflow uses `pull_request_target` or `secrets.`, top-level permissions are missing or grant write access, an action reference is not pinned to a 40-hex commit SHA with a version comment, or an issue form lacks the expected structure.
 
-## Verification record
+## Earlier verification record (2026-12-16)
+
+Superseded by the current verification record above; retained for history.
 
 | Field | Value |
 | --- | --- |
