@@ -4,7 +4,25 @@ Organization governance for [Atto Studio](https://github.com/atto-studio), a nat
 
 ## Status
 
-Design and bootstrap phase. All capabilities are planned; no implementation, production release or passing CI is claimed.
+> Status: initial hardened scaffold. The org profile, security, contribution and code-of-conduct policies, issue forms, pull-request template, Dependabot config, reusable Rust CI workflow and a dependency-free structural validator are implemented. `python3 scripts/validate_governance.py` passes locally (96 assertions). Nothing has been executed on GitHub Actions yet, and no release is published.
+
+Implemented and tested locally:
+
+- `profile/README.md` — organization profile with a grouped repository table and honest bootstrap status.
+- `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` — policies (private reporting, evidence labels, Contributor Covenant 2.1 adaptation).
+- `.github/ISSUE_TEMPLATE/` — `bug_report.yml`, `feature_request.yml`, `config.yml`.
+- `.github/PULL_REQUEST_TEMPLATE.md` — evidence checklist.
+- `.github/dependabot.yml` — weekly `github-actions` updates.
+- `.github/workflows/rust-ci.yml` — reusable `workflow_call` Rust CI with read-only permissions and a pinned `actions/checkout`.
+- `.github/workflows/ci.yml` — validates the governance repo with `python3 scripts/validate_governance.py` (standard library only).
+- `scripts/validate_governance.py` — structural validator: required files, no `pull_request_target`, no `secrets.`, read-only top-level permissions, 40-hex-SHA pinned actions, issue-form shape, Dependabot shape, profile honesty checks.
+
+Limitations / not implemented:
+
+- No workflow has run on GitHub-hosted runners; YAML is checked structurally, not with a full YAML parser (PyYAML is not a dependency).
+- The repository is not protected by org rulesets or branch protection from this repo alone.
+- Third-party linting of the Python script is not configured; it was only executed locally.
+- Licensing is pending; there is intentionally no `LICENSE` file.
 
 ## Scope
 
@@ -41,6 +59,29 @@ Local-first, explicit permissions, bounded resources, reproducible evidence and 
 1. Establish documentation.
 2. Define architecture, schemas and fixtures.
 3. Implement and qualify the first milestone with positive and negative tests.
+
+## Building and testing
+
+No build step is required. Run the structural validator with the Python 3 standard library:
+
+```sh
+python3 scripts/validate_governance.py
+```
+
+It exits non-zero and prints each failing assertion if a required file is missing, a workflow uses `pull_request_target` or `secrets.`, top-level permissions are missing or grant write access, an action reference is not pinned to a 40-hex commit SHA with a version comment, or an issue form lacks the expected structure.
+
+## Verification record
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-16 |
+| Revision | `uncommitted working tree` (base `b54148b`) |
+| Platform | macOS arm64 (aarch64-apple-darwin), Python 3.9.6 |
+| Command | `python3 scripts/validate_governance.py` |
+| Outcome | PASS — `checked 96 governance assertions across 13 files` / `PASS: governance templates and workflows are structurally valid` (exit 0) |
+| GitHub Actions execution (CI + reusable workflow) | NOT_EXECUTED — workflow YAML has not been run on GitHub runners |
+| Full YAML parse with PyYAML | NOT_EXECUTED — PyYAML is not installed; validator is a dependency-free structural check |
+| PyYAML-dependent tooling | NOT_EXECUTED |
 
 ## Contributing
 

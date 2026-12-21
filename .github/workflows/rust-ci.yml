@@ -1,0 +1,53 @@
+name: Reusable Rust CI
+
+on:
+  workflow_call:
+    inputs:
+      rust-version:
+        description: Rust toolchain version or channel to install with rustup.
+        required: false
+        type: string
+        default: stable
+      os:
+        description: Runner image label.
+        required: false
+        type: string
+        default: ubuntu-latest
+      run-doc:
+        description: Also build crate documentation with cargo doc.
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: fmt, clippy and test
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        shell: bash
+        run: |
+          rustup toolchain install "${{ inputs.rust-version }}" --profile minimal --component rustfmt,clippy
+          rustup default "${{ inputs.rust-version }}"
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Lint with clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Run tests
+        run: cargo test --all-targets --all-features
+
+      - name: Build documentation
+        if: ${{ inputs.run-doc }}
+        run: cargo doc --no-deps
