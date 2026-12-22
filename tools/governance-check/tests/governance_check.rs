@@ -9,10 +9,8 @@ static COUNTER: AtomicUsize = AtomicUsize::new(0);
 
 fn temp_root() -> PathBuf {
     let id = COUNTER.fetch_add(1, Ordering::SeqCst);
-    let root = std::env::temp_dir().join(format!(
-        "governance-check-test-{}-{id}",
-        std::process::id()
-    ));
+    let root =
+        std::env::temp_dir().join(format!("governance-check-test-{}-{id}", std::process::id()));
     let _ = fs::remove_dir_all(&root);
     fs::create_dir_all(&root).expect("create temp root");
     root
