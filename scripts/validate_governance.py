@@ -189,10 +189,13 @@ def main():
     for relative in REQUIRED_FILES:
         check((ROOT / relative).is_file(), f"missing required file: {relative}")
 
-    check(
-        not (ROOT / "LICENSE").exists(),
-        "LICENSE must not be added while licensing is pending",
-    )
+    license_path = ROOT / "LICENSE"
+    check(license_path.is_file(), "LICENSE must be present (licensing decided: MIT)")
+    if license_path.is_file():
+        check(
+            license_path.read_text(encoding="utf-8").startswith("MIT License"),
+            "LICENSE must be the MIT license text",
+        )
 
     for relative in (
         ".github/workflows/rust-ci.yml",
