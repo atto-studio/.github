@@ -29,6 +29,9 @@ P0: semantic spec, metadata, read-only reference adapter and isolation tests. P1
 AI-assisted proposal for maintainer review.
 
 ## Studio ownership
-Use existing repositories first: atto-studio.rs for UX; atto-studio-protocol.rs for DAP extensions; atto-studio-mcp.rs and atto-studio-agent-protocol for agent tools; atto-studio-sandbox.rs and atto-studio-remote.rs for isolation and remote authorization; atto-studio-formal and atto-studio-benchmarks for proofs and performance. Evaluate dedicated atto-debug-protocol, atto-debugger.rs and atto-debug-conformance only if existing boundaries prove insufficient.
+Use existing repositories first: atto-studio.rs for UX; atto-studio-protocol.rs for DAP extensions; atto-studio-mcp.rs and atto-studio-agent-protocol for agent tools; atto-studio-sandbox.rs and atto-studio-remote.rs for isolation and remote authorization; atto-studio-formal and atto-studio-benchmarks for proofs and performance. Use the existing atto-lang/atto-debugger.rs as the canonical headless engine; do not duplicate it in Studio.
 
 Companion roadmap: https://github.com/atto-lang/atto-roadmap
+
+## Canonical debugger boundary
+https://github.com/atto-lang/atto-debugger.rs owns the headless engine, semantic API, CLI and backend adapter contracts. Studio consumes this API for UI and agent orchestration. Runtime authorization remains authoritative. Prefer a versioned protocol crate in the engine workspace and conformance in atto-platform-conformance; split repositories only when independent release or ownership needs justify it.
