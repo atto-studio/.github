@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a reproducible defect in an Atto Studio repository.
+title: "bug: "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please do not include
+        secrets, credentials or private source in this report.
+
+        If this is a security vulnerability, **do not file a public issue**.
+        Follow the private reporting process in
+        [SECURITY.md](https://github.com/atto-studio/.github/blob/main/SECURITY.md).
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: Which Atto Studio repository is affected?
+      placeholder: atto-studio/atto-studio-protocol.rs
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Commit SHA, tag or branch where the issue occurs.
+      placeholder: main @ abc1234
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: OS and architecture, plus toolchain version if relevant.
+      placeholder: macOS 15 arm64, rustc 1.98.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps or commands that reproduce the issue.
+      placeholder: |
+        1. Run `cargo test --all-targets --all-features`
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste relevant output. Mark each check VERIFIED, FAILED or NOT_EXECUTED.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Anything else that helps triage (related issues, workarounds).
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have not included secrets, credentials or private source in this report.
+          required: true
+        - label: This is not a security vulnerability (those are reported privately per SECURITY.md).
+          required: true

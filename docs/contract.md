@@ -10,6 +10,7 @@ contract and fails when it drifts:
 1. The README has exactly one H1, and it is `# .github`.
 2. The required `##` sections are present, in this order:
    - `Status`
+   - `Verification record`
    - `Scope`
    - `Security and correctness requirements`
    - `Qualification criteria`
@@ -17,12 +18,14 @@ contract and fails when it drifts:
    - `Ecosystem`
    - `Engineering principles`
    - `Roadmap`
+   - `Building and testing`
+   - `Earlier verification record (2026-12-16)`
    - `Contributing`
 3. No other `##` sections exist.
 
 ## Why
 
-The nine-section shape (status, scope, security and correctness requirements, qualification criteria, first implementation milestone, ecosystem position, engineering principles, roadmap, contributing) is what makes this repository's README comparable with the rest of the org's ecosystem components. The contract test pins exactly that shape.
+The 12-section shape (status, verification record, scope, security and correctness requirements, qualification criteria, first implementation milestone, ecosystem, engineering principles, roadmap, building and testing, earlier verification record (2026-12-16), contributing) is what makes this repository's README comparable with its sibling capability repos. The contract test pins exactly that shape.
 
 ## Running it
 
